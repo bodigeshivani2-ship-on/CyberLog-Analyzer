@@ -1,0 +1,4 @@
+IP Address,Failed Attempts,Status
+192.168.1.10,3,SUSPICIOUS
+192.168.1.30,2,NORMAL
+192.168.1.40,1,NORMAL

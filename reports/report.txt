@@ -1,0 +1,8 @@
+========== CYBERLOG ANALYZER ==========
+Total valid entries: 8
+Failed logins: 6
+Successful logins: 2
+Invalid entries: 0
+
+========== SUSPICIOUS IP REPORT ==========
+ALERT: 192.168.1.10 - 3 failed attempts
