@@ -60,11 +60,19 @@ def analyze_logs(log_file, threshold=3):
             elif status == "SUCCESS":
                 successful += 1
 
+    # Detect suspicious IP addresses
     suspicious_ips = {
         ip: attempts
         for ip, attempts in failed_by_ip.items()
         if attempts >= threshold
     }
+
+    # Get top 5 IP addresses by failed attempts
+    top_suspicious_ips = sorted(
+        failed_by_ip.items(),
+        key=lambda item: item[1],
+        reverse=True
+    )[:5]
 
     return {
         "total_valid": total_valid,
@@ -72,7 +80,8 @@ def analyze_logs(log_file, threshold=3):
         "successful": successful,
         "invalid": invalid,
         "failed_by_ip": failed_by_ip,
-        "suspicious_ips": suspicious_ips
+        "suspicious_ips": suspicious_ips,
+        "top_suspicious_ips": top_suspicious_ips
     }
 
 
@@ -84,6 +93,7 @@ def generate_reports(results, output_dir="reports", threshold=3):
     csv_file = output_path / "report.csv"
 
     with report_file.open("w", encoding="utf-8") as file:
+
         file.write("========== CYBERLOG ANALYZER ==========\n")
         file.write(f"Total valid entries: {results['total_valid']}\n")
         file.write(f"Failed logins: {results['failed']}\n")
@@ -100,12 +110,22 @@ def generate_reports(results, output_dir="reports", threshold=3):
         else:
             file.write("No suspicious IP addresses detected.\n")
 
+        file.write("\n========== TOP 5 IP ADDRESSES ==========\n")
+
+        if results["top_suspicious_ips"]:
+            for ip, attempts in results["top_suspicious_ips"]:
+                file.write(f"{ip} - {attempts} failed attempts\n")
+        else:
+            file.write("No failed login attempts found.\n")
+
     with csv_file.open("w", newline="", encoding="utf-8") as file:
+
         writer = csv.writer(file)
 
         writer.writerow(["IP Address", "Failed Attempts", "Status"])
 
         for ip, attempts in results["failed_by_ip"].items():
+
             status = (
                 "SUSPICIOUS"
                 if attempts >= threshold

@@ -6,6 +6,7 @@ from analyzer import analyze_logs, generate_reports
 
 
 def main():
+
     parser = argparse.ArgumentParser(
         description="CyberLog Analyzer - Detect suspicious login activity"
     )
@@ -31,6 +32,7 @@ def main():
     log_file = Path(args.file)
 
     try:
+
         results = analyze_logs(
             log_file,
             threshold=args.threshold
@@ -46,10 +48,24 @@ def main():
         print("\n========== SUSPICIOUS IP REPORT ==========")
 
         if results["suspicious_ips"]:
+
             for ip, attempts in results["suspicious_ips"].items():
                 print(f"ALERT: {ip} - {attempts} failed attempts")
+
         else:
             print("No suspicious IP addresses detected.")
+
+        print("\n========== TOP 5 IP ADDRESSES ==========")
+
+        if results["top_suspicious_ips"]:
+
+            for rank, (ip, attempts) in enumerate(
+                results["top_suspicious_ips"], start=1
+            ):
+                print(f"{rank}. {ip} - {attempts} failed attempts")
+
+        else:
+            print("No failed login attempts found.")
 
         report_file, csv_file = generate_reports(
             results,
