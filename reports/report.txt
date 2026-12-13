@@ -5,9 +5,12 @@ Successful logins: 2
 Invalid entries: 0
 
 ========== SUSPICIOUS IP REPORT ==========
-ALERT: 192.168.1.10 - 3 failed attempts
+192.168.1.10 - 3 failed attempts - Severity: MEDIUM
+
+========== BRUTE-FORCE PATTERNS ==========
+No brute-force pattern detected.
 
 ========== TOP 5 IP ADDRESSES ==========
-192.168.1.10 - 3 failed attempts
-192.168.1.30 - 2 failed attempts
-192.168.1.40 - 1 failed attempts
+192.168.1.10 - 3 attempts - MEDIUM
+192.168.1.30 - 2 attempts - LOW
+192.168.1.40 - 1 attempts - LOW

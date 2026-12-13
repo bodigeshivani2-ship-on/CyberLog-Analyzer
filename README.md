@@ -1,39 +1,60 @@
-# CyberLog Analyzer 🔐
 
-A Python-based security log analysis tool that identifies suspicious login activity, validates log entries, and generates security reports.
+# CyberLog Analyzer
+
+A Python-based security log analysis tool that identifies suspicious login activity, detects repeated failed login patterns, assigns severity levels, and generates security reports.
 
 ## Features
 
 - Security log file analysis
-- Successful and failed login counting
-- IP address validation
-- Timestamp validation
+- Timestamp and IP address validation
+- Failed and successful login tracking
 - Suspicious IP detection
-- Configurable failed login threshold
-- TXT and CSV report generation
+- Top 5 IP address ranking
+- Brute-force pattern indicators
+- LOW, MEDIUM, HIGH severity classification
+- Configurable detection threshold
+- TXT, CSV, and JSON report generation
+- Command-line arguments
 - Automated unit testing
+- Error handling
 
-## How It Works
-
-1. Reads login activity from a log file.
-2. Validates timestamps, IP addresses, and login status.
-3. Counts successful and failed login attempts.
-4. Identifies IP addresses with repeated failed login attempts.
-5. Generates TXT and CSV reports.
-
-## Technologies Used
+## Technologies
 
 - Python 3.12+
-- CSV module
-- IP Address validation (`ipaddress`)
-- Command-line arguments (`argparse`)
-- Unit testing (`unittest`)
+- CSV and JSON
+- Argparse
+- IP Address validation
+- Counter collections
+- Unit testing
+
+## Project Structure
+
+```text
+Cyberlog-Analyzer/
+├── main.py
+├── analyzer.py
+├── sample.log
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── reports/
+└── tests/
+    ├── __init__.py
+    └── test_analyzer.py
+```
 
 ## Installation
 
-Clone the repository and open the project folder.
+Install Python 3.12 or later.
 
-No external dependencies are required.
+Clone the repository:
+
+```bash
+git clone https://github.com/bodigeshivani2-ship-on/CyberLog-Analyzer.git
+cd CyberLog-Analyzer
+```
+
+No external Python packages are required.
 
 ## Usage
 
@@ -49,10 +70,16 @@ Use a custom log file:
 py main.py --file sample.log
 ```
 
-Change the detection threshold:
+Change the failed login threshold:
 
 ```bash
 py main.py --threshold 5
+```
+
+Choose a report output directory:
+
+```bash
+py main.py --output my_reports
 ```
 
 Run automated tests:
@@ -61,23 +88,24 @@ Run automated tests:
 py -m unittest discover -s tests -v
 ```
 
-## Example Output
+## Severity Rules
 
-```text
-========== CYBERLOG ANALYZER ==========
-Total valid entries: 8
-Failed logins: 6
-Successful logins: 2
-Invalid entries: 0
+| Failed Attempts | Severity |
+|---|---|
+| 1-2 | LOW |
+| 3-4 | MEDIUM |
+| 5 or more | HIGH |
 
-========== SUSPICIOUS IP REPORT ==========
-ALERT: 192.168.1.10 - 3 failed attempts
-```
+These are configurable demonstration rules, not proof of malicious activity.
 
-## Project Status
+## Reports
 
-Completed – Core log analysis, suspicious IP detection, report generation, and automated tests implemented.
+The application generates:
+
+- report.txt
+- report.csv
+- report.json
 
 ## Disclaimer
 
-This project analyzes sample or authorized security logs. It does not perform real-time intrusion detection or block IP addresses.
+This project is intended for educational purposes and authorized security log analysis. It identifies patterns in supplied logs. It does not prove an attack, perform real-time monitoring, block IP addresses, or replace a professional security monitoring system.

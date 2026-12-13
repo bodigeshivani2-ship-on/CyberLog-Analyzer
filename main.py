@@ -6,9 +6,8 @@ from analyzer import analyze_logs, generate_reports
 
 
 def main():
-
     parser = argparse.ArgumentParser(
-        description="CyberLog Analyzer - Detect suspicious login activity"
+        description="CyberLog Analyzer - Security Log Analysis Tool"
     )
 
     parser.add_argument(
@@ -21,7 +20,13 @@ def main():
         "--threshold",
         type=int,
         default=3,
-        help="Number of failed attempts required to flag an IP"
+        help="Failed attempts required to flag an IP"
+    )
+
+    parser.add_argument(
+        "--output",
+        default="reports",
+        help="Directory for generated reports"
     )
 
     args = parser.parse_args()
@@ -32,14 +37,12 @@ def main():
     log_file = Path(args.file)
 
     try:
-
         results = analyze_logs(
             log_file,
             threshold=args.threshold
         )
 
         print("\n========== CYBERLOG ANALYZER ==========")
-
         print("Total valid entries:", results["total_valid"])
         print("Failed logins:", results["failed"])
         print("Successful logins:", results["successful"])
@@ -48,39 +51,57 @@ def main():
         print("\n========== SUSPICIOUS IP REPORT ==========")
 
         if results["suspicious_ips"]:
-
             for ip, attempts in results["suspicious_ips"].items():
-                print(f"ALERT: {ip} - {attempts} failed attempts")
+                severity = results["severity_by_ip"][ip]
 
+                print(
+                    f"ALERT: {ip} - {attempts} failed attempts "
+                    f"- Severity: {severity}"
+                )
         else:
             print("No suspicious IP addresses detected.")
+
+        print("\n========== BRUTE-FORCE DETECTION ==========")
+
+        if results["brute_force_ips"]:
+            for ip, attempts in results["brute_force_ips"].items():
+                print(
+                    f"WARNING: {ip} - {attempts} failed attempts"
+                )
+        else:
+            print("No brute-force pattern detected.")
 
         print("\n========== TOP 5 IP ADDRESSES ==========")
 
         if results["top_suspicious_ips"]:
-
             for rank, (ip, attempts) in enumerate(
                 results["top_suspicious_ips"], start=1
             ):
-                print(f"{rank}. {ip} - {attempts} failed attempts")
+                severity = results["severity_by_ip"][ip]
 
+                print(
+                    f"{rank}. {ip} - {attempts} failed attempts "
+                    f"- Severity: {severity}"
+                )
         else:
             print("No failed login attempts found.")
 
-        report_file, csv_file = generate_reports(
+        reports = generate_reports(
             results,
+            output_dir=args.output,
             threshold=args.threshold
         )
 
         print("\nReports generated successfully!")
-        print("Text report:", report_file)
-        print("CSV report:", csv_file)
+
+        for report in reports:
+            print("Report:", report)
 
     except FileNotFoundError:
         print(f"Error: Log file '{log_file}' was not found.")
 
     except PermissionError:
-        print("Error: Permission denied while accessing the file.")
+        print("Error: Permission denied while accessing a file.")
 
     except UnicodeError:
         print("Error: The log file could not be decoded as UTF-8.")

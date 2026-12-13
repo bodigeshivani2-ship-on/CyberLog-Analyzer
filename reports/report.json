@@ -1,0 +1,29 @@
+{
+    "summary": {
+        "total_valid": 8,
+        "failed": 6,
+        "successful": 2,
+        "invalid": 0
+    },
+    "suspicious_ips": {
+        "192.168.1.10": 3
+    },
+    "brute_force_ips": {},
+    "top_suspicious_ips": [
+        {
+            "ip": "192.168.1.10",
+            "failed_attempts": 3,
+            "severity": "MEDIUM"
+        },
+        {
+            "ip": "192.168.1.30",
+            "failed_attempts": 2,
+            "severity": "LOW"
+        },
+        {
+            "ip": "192.168.1.40",
+            "failed_attempts": 1,
+            "severity": "LOW"
+        }
+    ]
+}
