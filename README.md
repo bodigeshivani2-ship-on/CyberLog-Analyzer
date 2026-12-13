@@ -1,51 +1,60 @@
+# 🔐 CyberLog Analyzer
 
-# CyberLog Analyzer
+**A Python-based cybersecurity log analysis tool for identifying suspicious login activity and detecting repeated failed login patterns.**
 
-A Python-based security log analysis tool that identifies suspicious login activity, detects repeated failed login patterns, assigns severity levels, and generates security reports.
+![Python](https://img.shields.io/badge/Python-3.12+-blue)
+![Tests](https://img.shields.io/badge/Tests-10%20Passing-success)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-## Features
+## 📌 Project Overview
+
+CyberLog Analyzer is a command-line application that analyzes security log files, tracks failed and successful login attempts, identifies suspicious IP addresses, and generates security reports.
+
+It helps demonstrate fundamental cybersecurity concepts through practical Python programming.
+
+## ✨ Features
 
 - Security log file analysis
-- Timestamp and IP address validation
+- IP address and timestamp validation
 - Failed and successful login tracking
 - Suspicious IP detection
 - Top 5 IP address ranking
-- Brute-force pattern indicators
-- LOW, MEDIUM, HIGH severity classification
+- LOW, MEDIUM, and HIGH severity classification
+- Repeated failed-login pattern indicators
 - Configurable detection threshold
 - TXT, CSV, and JSON report generation
-- Command-line arguments
 - Automated unit testing
-- Error handling
+- Command-line arguments and error handling
 
-## Technologies
+## 🛠️ Technologies Used
 
 - Python 3.12+
 - CSV and JSON
 - Argparse
+- Collections and Counter
 - IP Address validation
-- Counter collections
-- Unit testing
+- Unittest
 
-## Project Structure
+## 📂 Project Structure
 
 ```text
 Cyberlog-Analyzer/
 ├── main.py
 ├── analyzer.py
 ├── sample.log
-├── README.md
 ├── requirements.txt
+├── README.md
 ├── .gitignore
 ├── reports/
+│   ├── report.txt
+│   ├── report.csv
+│   └── report.json
 └── tests/
     ├── __init__.py
     └── test_analyzer.py
 ```
 
-## Installation
-
-Install Python 3.12 or later.
+## ⚙️ Installation and Usage
 
 Clone the repository:
 
@@ -54,58 +63,76 @@ git clone https://github.com/bodigeshivani2-ship-on/CyberLog-Analyzer.git
 cd CyberLog-Analyzer
 ```
 
-No external Python packages are required.
-
-## Usage
-
-Run the analyzer:
+Run the application:
 
 ```bash
 py main.py
 ```
 
-Use a custom log file:
+Analyze a custom log file:
 
 ```bash
 py main.py --file sample.log
 ```
 
-Change the failed login threshold:
+Change the detection threshold:
 
 ```bash
 py main.py --threshold 5
 ```
 
-Choose a report output directory:
+Choose a report directory:
 
 ```bash
 py main.py --output my_reports
 ```
 
-Run automated tests:
+## 🚨 Severity Classification
+
+| Failed Attempts | Severity |
+|---|---|
+| 1–2 | LOW |
+| 3–4 | MEDIUM |
+| 5 or more | HIGH |
+
+These are demonstration thresholds used to identify suspicious patterns, not proof of malicious activity.
+
+## 📊 Generated Reports
+
+The application generates:
+
+- `report.txt` – Readable security summary
+- `report.csv` – IP-wise login activity
+- `report.json` – Structured security analysis
+
+## 🧪 Run Tests
 
 ```bash
 py -m unittest discover -s tests -v
 ```
 
-## Severity Rules
+**Current test result: 10 tests passed.**
 
-| Failed Attempts | Severity |
-|---|---|
-| 1-2 | LOW |
-| 3-4 | MEDIUM |
-| 5 or more | HIGH |
+## 🎯 Learning Outcomes
 
-These are configurable demonstration rules, not proof of malicious activity.
+Through this project, I practiced:
 
-## Reports
+- Python programming and modular code organization
+- File handling and data validation
+- Dictionaries, sets, and Counter
+- Sorting and data analysis
+- Exception handling
+- Unit testing
+- Git and GitHub version control
 
-The application generates:
+## ⚠️ Disclaimer
 
-- report.txt
-- report.csv
-- report.json
+This project is intended for educational purposes and authorized security log analysis. It identifies patterns in supplied logs; it does not prove an attack, perform real-time monitoring, block IP addresses, or replace a professional security monitoring system.
 
-## Disclaimer
+## 👩‍💻 Author
 
-This project is intended for educational purposes and authorized security log analysis. It identifies patterns in supplied logs. It does not prove an attack, perform real-time monitoring, block IP addresses, or replace a professional security monitoring system.
+**Shivani Bodige**
+
+BTech Computer Science Student | Aspiring Software Engineer
+
+[GitHub](https://github.com/bodigeshivani2-ship-on) · [LinkedIn](https://www.linkedin.com/in/shivani-bodige-420b59418)
